@@ -47,3 +47,11 @@ Use these first, and give the link with the answer:
 ## Costs of buying
 
 Use the IMT calculator for IMT and Imposto do Selo. Add notary/registry (about €1,000 to €2,000), lawyer, and bank costs if there is a mortgage. Check current rules by web search.
+
+## Social media and Drive (added 30 November 2026)
+
+- **Drive** (Linha 38 folder): Homes for sale, Promo videos, Photos, Social posts, Developments/Lands. File names say what they are: date, subject, type (e.g. "2026-12 IMT calculator - reel PT.mp4"). No deeper folders.
+- **Ready to post (December 2026):** the IMT calculator set in Social posts. Order: Reel PT, carousel (PT slide, then EN), Reel EN. Pin the PT Reel. Captions are in Bohdan's repo; ask him or copy them from the review page he sent.
+- **Before posting a figure:** check it in the IMT calculator. The tax tables change in January.
+- **Instagram voice:** same as `writing.md`. One language per Reel; carousels can swap PT then EN. Photo credits go in the caption when Bohdan's file says so.
+- **New posts, reels, brand pieces:** Bohdan makes them. Bruno sends ideas, homes and original photos (no Idealista watermarks).
