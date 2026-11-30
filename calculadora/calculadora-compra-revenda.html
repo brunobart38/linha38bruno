@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora Compra &amp; Revenda | Investir em Imobiliário</title>
+<meta name="description" content="Simule a rentabilidade de um negócio de compra, obra e revenda de imóveis e compare dois cenários.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora Compra &amp; Revenda">
+<meta property="og:description" content="Simule a rentabilidade de um negócio de compra, obra e revenda de imóveis e compare dois cenários.">
+<!-- Para a pré-visualização no WhatsApp mostrar uma imagem, indique um URL absoluto (1200x630):
+<meta property="og:image" content="https://O-SEU-SITE.pt/imagem-calculadora.jpg"> -->
+<meta name="theme-color" content="#0f6b5c">
+<style>
+.cr-calc{--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--bg:#f7f8fa;--card:#fff;--accent:#0f6b5c;--accent-soft:#e7f3f0;--input:#fff8e1;--input-line:#f1d48a;--neg:#b42318;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);padding:24px;border-radius:14px;max-width:980px;margin:0 auto;line-height:1.4;font-size:15px}
+.cr-calc *{box-sizing:border-box}
+.cr-calc h2{font-size:24px;margin:0 0 4px}
+.cr-calc .cr-sub{color:var(--muted);margin:0 0 20px}
+.cr-calc .cr-summary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.cr-calc .cr-scen{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.cr-calc .cr-scen h3{margin:0 0 12px;font-size:16px;color:var(--accent)}
+.cr-calc .cr-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cr-calc .cr-kpi{background:var(--bg);border-radius:8px;padding:10px}
+.cr-calc .cr-kpi span{display:block;font-size:12px;color:var(--muted)}
+.cr-calc .cr-kpi strong{font-size:18px;font-variant-numeric:tabular-nums}
+.cr-calc .cr-kpi.hl{background:var(--accent-soft)}
+.cr-calc .cr-kpi.hl strong{color:var(--accent)}
+.cr-calc details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.cr-calc summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
+.cr-calc summary::-webkit-details-marker{display:none}
+.cr-calc summary::before{content:"▸";margin-right:8px;color:var(--muted);transition:transform .15s}
+.cr-calc details[open] summary::before{transform:rotate(90deg)}
+.cr-calc summary .cr-t{flex:1}
+.cr-calc summary .cr-tot{font-weight:500;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.cr-calc table{width:100%;border-collapse:collapse}
+.cr-calc th,.cr-calc td{padding:8px 16px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.cr-calc th:first-child,.cr-calc td:first-child{text-align:left}
+.cr-calc thead th{font-size:12px;color:var(--muted);font-weight:600;background:var(--bg)}
+.cr-calc td:first-child{color:var(--ink)}
+.cr-calc tr.cr-total td{font-weight:700;background:var(--bg)}
+.cr-calc tr.cr-calc-row td:not(:first-child){color:var(--muted)}
+.cr-calc input,.cr-calc select{width:140px;max-width:100%;padding:6px 8px;border:1px solid var(--input-line);background:var(--input);border-radius:6px;font:inherit;text-align:right;color:var(--ink)}
+.cr-calc select{text-align:left}
+.cr-calc input:focus,.cr-calc select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.cr-calc .cr-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:-8px 0 16px;flex-wrap:wrap}
+.cr-calc .cr-sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--input);border:1px solid var(--input-line);vertical-align:-2px;margin-right:6px}
+.cr-calc .neg{color:var(--neg)!important}
+.cr-calc .cr-note{font-size:12px;color:var(--muted);margin-top:16px}
+.cr-calc .cr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.cr-calc .cr-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cr-calc .cr-btn.wa{background:#25d366;border-color:#25d366;color:#fff}
+.cr-calc .cr-btn svg{width:18px;height:18px;fill:currentColor}
+.cr-calc .cr-tabs{display:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
+.cr-calc .cr-tabs button{flex:1;border:0;background:none;padding:8px;border-radius:999px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.cr-calc .cr-tabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.cr-calc .cr-toast{font-size:13px;color:var(--accent);align-self:center}
+@media (max-width:680px){
+  .cr-calc .cr-tabs{display:flex}
+  .cr-calc.cr-only-0 .cr-scen[data-s="1"],.cr-calc.cr-only-1 .cr-scen[data-s="0"]{display:none}
+  .cr-calc.cr-only-0 th:nth-child(3),.cr-calc.cr-only-0 td:nth-child(3),
+  .cr-calc.cr-only-1 th:nth-child(2),.cr-calc.cr-only-1 td:nth-child(2){display:none}
+  .cr-calc summary .cr-tot{display:none}
+  .cr-calc input,.cr-calc select{width:130px!important}
+  .cr-calc .cr-btn{flex:1;justify-content:center}
+  .cr-calc{padding:14px}
+  .cr-calc .cr-summary{grid-template-columns:1fr}
+  .cr-calc th,.cr-calc td{padding:8px 8px}
+  .cr-calc input,.cr-calc select{width:100px}
+}
+</style>
+</head>
+<body>
+
+<div class="cr-calc cr-only-0" id="crCalc">
+  <h2>Calculadora Compra &amp; Revenda</h2>
+  <p class="cr-sub">Simule a rentabilidade de um negócio de compra, obra e revenda e compare dois cenários.</p>
+
+  <div class="cr-actions">
+    <a class="cr-btn wa" id="crWa" href="https://wa.me/?text=*Simula%C3%A7%C3%A3o%20Compra%20%26%20Revenda*%0A%0A*Cen%C3%A1rio%201*%0A%E2%80%A2%20Compra%3A%2010%C2%A0000%2C00%C2%A0%E2%82%AC%0A%E2%80%A2%20Venda%20estimada%3A%20250%C2%A0000%2C00%C2%A0%E2%82%AC%0A%E2%80%A2%20Capitais%20pr%C3%B3prios%3A%2043%C2%A0865%2C00%C2%A0%E2%82%AC%0A%E2%80%A2%20Lucro%20bruto%3A%20198%C2%A0347%2C50%C2%A0%E2%82%AC%0A%E2%80%A2%20Lucro%20ap%C3%B3s%20impostos%3A%20160%C2%A0661%2C48%C2%A0%E2%82%AC%0A%E2%80%A2%20Retorno%20ap%C3%B3s%20impostos%3A%20311%2C0%25%20(6%20meses)%0A%0A*Cen%C3%A1rio%202*%0A%E2%80%A2%20Compra%3A%20190%C2%A0000%2C00%C2%A0%E2%82%AC%0A%E2%80%A2%20Venda%20estimada%3A%20280%C2%A0000%2C00%C2%A0%E2%82%AC%0A%E2%80%A2%20Capitais%20pr%C3%B3prios%3A%20228%C2%A0165%2C00%C2%A0%E2%82%AC%0A%E2%80%A2%20Lucro%20bruto%3A%2041%C2%A0403%2C00%C2%A0%E2%82%AC%0A%E2%80%A2%20Lucro%20ap%C3%B3s%20impostos%3A%2033%C2%A0536%2C43%C2%A0%E2%82%AC%0A%E2%80%A2%20Retorno%20ap%C3%B3s%20impostos%3A%2014%2C1%25%20(6%20meses)%0A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"></path></svg>Enviar por WhatsApp</a>
+    <button type="button" class="cr-btn" id="crCopy" style="display: none;">Copiar link da simulação</button>
+    <span class="cr-toast" id="crToast" role="status"></span>
+  </div>
+  <div class="cr-tabs" role="group" aria-label="Escolher cenário">
+    <button type="button" data-tab="0" aria-pressed="true">Cenário 1</button>
+    <button type="button" data-tab="1" aria-pressed="false">Cenário 2</button>
+  </div>
+  <div class="cr-summary" id="crSummary"><div class="cr-scen" data-s="0"><h3>Cenário 1</h3><div class="cr-kpis"><div class="cr-kpi"><span>Capitais próprios necessários</span><strong class="">43&nbsp;865,00&nbsp;€</strong></div><div class="cr-kpi"><span>Valor de aquisição</span><strong class="">10&nbsp;000,00&nbsp;€</strong></div><div class="cr-kpi"><span>Todos os custos associados</span><strong class="">41&nbsp;652,50&nbsp;€</strong></div><div class="cr-kpi"><span>Lucro estimado (bruto)</span><strong class="">198&nbsp;347,50&nbsp;€</strong></div><div class="cr-kpi hl"><span>Lucro estimado (após impostos)</span><strong class="">160&nbsp;661,48&nbsp;€</strong></div><div class="cr-kpi"><span>Retorno total (antes de impostos)</span><strong class="">384,0%</strong></div><div class="cr-kpi hl"><span>Retorno total (após impostos)</span><strong class="">311,0%</strong></div><div class="cr-kpi"><span>Retorno cash-on-cash</span><strong class="">452,2%</strong></div><div class="cr-kpi"><span>Retorno anualizado (simples)</span><strong class="">768,0%</strong></div></div></div><div class="cr-scen" data-s="1"><h3>Cenário 2</h3><div class="cr-kpis"><div class="cr-kpi"><span>Capitais próprios necessários</span><strong class="">228&nbsp;165,00&nbsp;€</strong></div><div class="cr-kpi"><span>Valor de aquisição</span><strong class="">190&nbsp;000,00&nbsp;€</strong></div><div class="cr-kpi"><span>Todos os custos associados</span><strong class="">48&nbsp;597,00&nbsp;€</strong></div><div class="cr-kpi"><span>Lucro estimado (bruto)</span><strong class="">41&nbsp;403,00&nbsp;€</strong></div><div class="cr-kpi hl"><span>Lucro estimado (após impostos)</span><strong class="">33&nbsp;536,43&nbsp;€</strong></div><div class="cr-kpi"><span>Retorno total (antes de impostos)</span><strong class="">17,4%</strong></div><div class="cr-kpi hl"><span>Retorno total (após impostos)</span><strong class="">14,1%</strong></div><div class="cr-kpi"><span>Retorno cash-on-cash</span><strong class="">18,1%</strong></div><div class="cr-kpi"><span>Retorno anualizado (simples)</span><strong class="">34,7%</strong></div></div></div></div>
+  <div class="cr-legend"><span><i class="cr-sw"></i>Valores editáveis</span><span>Restantes valores são calculados automaticamente</span></div>
+  <div id="crSections"><details open=""><summary><span class="cr-t">Imóvel e aquisição</span><span class="cr-tot" data-tot="totAquisicao">11&nbsp;225,00&nbsp;€  ·  192&nbsp;345,00&nbsp;€</span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody><tr class=""><td>Valor estimado de venda</td><td><input type="number" inputmode="decimal" step="100" min="0" value="250000" data-in="venda" data-s="0" aria-label="Valor estimado de venda cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="280000" data-in="venda" data-s="1" aria-label="Valor estimado de venda cenário 2"></td></tr><tr class=""><td>Valor patrimonial tributário (VPT)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="50000" data-in="vpt" data-s="0" aria-label="Valor patrimonial tributário (VPT) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="50000" data-in="vpt" data-s="1" aria-label="Valor patrimonial tributário (VPT) cenário 2"></td></tr><tr class=""><td>Valor de compra</td><td><input type="number" inputmode="decimal" step="100" min="0" value="10000" data-in="compra" data-s="0" aria-label="Valor de compra cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="190000" data-in="compra" data-s="1" aria-label="Valor de compra cenário 2"></td></tr><tr class=""><td>Finalidade da habitação</td><td><select data-in="finalidade" data-s="0" aria-label="Finalidade da habitação cenário 1"><option selected="">Isento</option><option>Hab. própria permanente</option><option>Hab. secundária</option></select></td><td><select data-in="finalidade" data-s="1" aria-label="Finalidade da habitação cenário 2"><option selected="">Isento</option><option>Hab. própria permanente</option><option>Hab. secundária</option></select></td></tr><tr class="cr-calc-row"><td>Imposto IMT</td><td data-out="imt" data-s="0">0,00&nbsp;€</td><td data-out="imt" data-s="1">0,00&nbsp;€</td></tr><tr class="cr-calc-row"><td>Imposto do Selo (0,8%)</td><td data-out="is" data-s="0">400,00&nbsp;€</td><td data-out="is" data-s="1">1&nbsp;520,00&nbsp;€</td></tr><tr class=""><td>Escritura / DPA</td><td><input type="number" inputmode="decimal" step="100" min="0" value="500" data-in="escritura" data-s="0" aria-label="Escritura / DPA cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="500" data-in="escritura" data-s="1" aria-label="Escritura / DPA cenário 2"></td></tr><tr class=""><td>Registos</td><td><input type="number" inputmode="decimal" step="100" min="0" value="225" data-in="registos" data-s="0" aria-label="Registos cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="225" data-in="registos" data-s="1" aria-label="Registos cenário 2"></td></tr><tr class=""><td>CPCV compra (elaboração da minuta)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="100" data-in="cpcvCompra" data-s="0" aria-label="CPCV compra (elaboração da minuta) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="100" data-in="cpcvCompra" data-s="1" aria-label="CPCV compra (elaboração da minuta) cenário 2"></td></tr><tr class="cr-total"><td>Total aquisição</td><td data-out="totAquisicao" data-s="0">11&nbsp;225,00&nbsp;€</td><td data-out="totAquisicao" data-s="1">192&nbsp;345,00&nbsp;€</td></tr></tbody></table></details><details><summary><span class="cr-t">Financiamento do imóvel</span><span class="cr-tot" data-tot="totFinImovel">0,00&nbsp;€  ·  0,00&nbsp;€</span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody><tr class=""><td>Percentagem financiada (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0" data-in="pctImovel" data-s="0" aria-label="Percentagem financiada cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0" data-in="pctImovel" data-s="1" aria-label="Percentagem financiada cenário 2"></td></tr><tr class="cr-calc-row"><td>Valor de financiamento</td><td data-out="valFinImovel" data-s="0">0,00&nbsp;€</td><td data-out="valFinImovel" data-s="1">0,00&nbsp;€</td></tr><tr class=""><td>Prazo (anos)</td><td><input type="number" inputmode="decimal" step="1" min="0" value="40" data-in="prazoImovel" data-s="0" aria-label="Prazo (anos) cenário 1"></td><td><input type="number" inputmode="decimal" step="1" min="0" value="40" data-in="prazoImovel" data-s="1" aria-label="Prazo (anos) cenário 2"></td></tr><tr class=""><td>Taxa de juro (TAN) (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="4" data-in="tanImovel" data-s="0" aria-label="Taxa de juro (TAN) cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="4" data-in="tanImovel" data-s="1" aria-label="Taxa de juro (TAN) cenário 2"></td></tr><tr class=""><td>Comissão de dossier</td><td><input type="number" inputmode="decimal" step="100" min="0" value="300" data-in="dossierImovel" data-s="0" aria-label="Comissão de dossier cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="300" data-in="dossierImovel" data-s="1" aria-label="Comissão de dossier cenário 2"></td></tr><tr class=""><td>Comissão de avaliação</td><td><input type="number" inputmode="decimal" step="100" min="0" value="250" data-in="avaliacaoImovel" data-s="0" aria-label="Comissão de avaliação cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="250" data-in="avaliacaoImovel" data-s="1" aria-label="Comissão de avaliação cenário 2"></td></tr><tr class=""><td>Comissão de formalização</td><td><input type="number" inputmode="decimal" step="100" min="0" value="700" data-in="formalImovel" data-s="0" aria-label="Comissão de formalização cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="700" data-in="formalImovel" data-s="1" aria-label="Comissão de formalização cenário 2"></td></tr><tr class=""><td>IS sobre valor financiado (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.6" data-in="isPctImovel" data-s="0" aria-label="IS sobre valor financiado cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.6" data-in="isPctImovel" data-s="1" aria-label="IS sobre valor financiado cenário 2"></td></tr><tr class="cr-calc-row"><td>IS sobre valor financiado (€)</td><td data-out="isEurImovel" data-s="0">0,00&nbsp;€</td><td data-out="isEurImovel" data-s="1">0,00&nbsp;€</td></tr><tr class=""><td>Registo de hipoteca</td><td><input type="number" inputmode="decimal" step="100" min="0" value="250" data-in="hipImovel" data-s="0" aria-label="Registo de hipoteca cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="250" data-in="hipImovel" data-s="1" aria-label="Registo de hipoteca cenário 2"></td></tr><tr class="cr-calc-row"><td>Prestação mensal</td><td data-out="prestImovel" data-s="0">0,00&nbsp;€</td><td data-out="prestImovel" data-s="1">0,00&nbsp;€</td></tr><tr class="cr-total"><td>Total custos de financiamento</td><td data-out="totFinImovel" data-s="0">0,00&nbsp;€</td><td data-out="totFinImovel" data-s="1">0,00&nbsp;€</td></tr></tbody></table></details><details><summary><span class="cr-t">Obras</span><span class="cr-tot" data-tot="totObra">31&nbsp;800,00&nbsp;€  ·  34&nbsp;980,00&nbsp;€</span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody><tr class=""><td>Calcular orçamento pelo método m²</td><td><select data-in="usarM2" data-s="0" aria-label="Calcular orçamento pelo método m² cenário 1"><option selected="">Não</option><option>Sim</option></select></td><td><select data-in="usarM2" data-s="1" aria-label="Calcular orçamento pelo método m² cenário 2"><option selected="">Não</option><option>Sim</option></select></td></tr><tr class=""><td>Orçamento (sem IVA)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="30000" data-in="orcamento" data-s="0" aria-label="Orçamento (sem IVA) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="33000" data-in="orcamento" data-s="1" aria-label="Orçamento (sem IVA) cenário 2"></td></tr><tr class=""><td>Área bruta (m²)</td><td><input type="number" inputmode="decimal" step="1" min="0" value="100" data-in="area" data-s="0" aria-label="Área bruta (m²) cenário 1"></td><td><input type="number" inputmode="decimal" step="1" min="0" value="100" data-in="area" data-s="1" aria-label="Área bruta (m²) cenário 2"></td></tr><tr class=""><td>Custo da obra por m²</td><td><input type="number" inputmode="decimal" step="100" min="0" value="600" data-in="custoM2" data-s="0" aria-label="Custo da obra por m² cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="600" data-in="custoM2" data-s="1" aria-label="Custo da obra por m² cenário 2"></td></tr><tr class="cr-calc-row"><td>Custo de obra pelo método m²</td><td data-out="obraM2" data-s="0">60&nbsp;000,00&nbsp;€</td><td data-out="obraM2" data-s="1">60&nbsp;000,00&nbsp;€</td></tr><tr class=""><td>Imóvel em zona ARU (IVA 6%)</td><td><select data-in="aru" data-s="0" aria-label="Imóvel em zona ARU (IVA 6%) cenário 1"><option selected="">Sim</option><option>Não</option></select></td><td><select data-in="aru" data-s="1" aria-label="Imóvel em zona ARU (IVA 6%) cenário 2"><option selected="">Sim</option><option>Não</option></select></td></tr><tr class="cr-calc-row"><td>Orçamento com IVA</td><td data-out="obraIVA" data-s="0">31&nbsp;800,00&nbsp;€</td><td data-out="obraIVA" data-s="1">34&nbsp;980,00&nbsp;€</td></tr><tr class="cr-total"><td>Total obras</td><td data-out="totObra" data-s="0">31&nbsp;800,00&nbsp;€</td><td data-out="totObra" data-s="1">34&nbsp;980,00&nbsp;€</td></tr></tbody></table></details><details><summary><span class="cr-t">Financiamento da obra</span><span class="cr-tot" data-tot="totFinObra">0,00&nbsp;€  ·  0,00&nbsp;€</span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody><tr class=""><td>Percentagem financiada (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0" data-in="pctObra" data-s="0" aria-label="Percentagem financiada cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0" data-in="pctObra" data-s="1" aria-label="Percentagem financiada cenário 2"></td></tr><tr class="cr-calc-row"><td>Valor de financiamento</td><td data-out="valFinObra" data-s="0">0,00&nbsp;€</td><td data-out="valFinObra" data-s="1">0,00&nbsp;€</td></tr><tr class=""><td>Prazo (anos)</td><td><input type="number" inputmode="decimal" step="1" min="0" value="40" data-in="prazoObra" data-s="0" aria-label="Prazo (anos) cenário 1"></td><td><input type="number" inputmode="decimal" step="1" min="0" value="40" data-in="prazoObra" data-s="1" aria-label="Prazo (anos) cenário 2"></td></tr><tr class=""><td>Taxa de juro (TAN) (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="4" data-in="tanObra" data-s="0" aria-label="Taxa de juro (TAN) cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="4" data-in="tanObra" data-s="1" aria-label="Taxa de juro (TAN) cenário 2"></td></tr><tr class=""><td>Comissão de dossier</td><td><input type="number" inputmode="decimal" step="100" min="0" value="300" data-in="dossierObra" data-s="0" aria-label="Comissão de dossier cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="300" data-in="dossierObra" data-s="1" aria-label="Comissão de dossier cenário 2"></td></tr><tr class=""><td>Comissão de formalização</td><td><input type="number" inputmode="decimal" step="100" min="0" value="700" data-in="formalObra" data-s="0" aria-label="Comissão de formalização cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="700" data-in="formalObra" data-s="1" aria-label="Comissão de formalização cenário 2"></td></tr><tr class=""><td>IS sobre valor financiado (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.6" data-in="isPctObra" data-s="0" aria-label="IS sobre valor financiado cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.6" data-in="isPctObra" data-s="1" aria-label="IS sobre valor financiado cenário 2"></td></tr><tr class="cr-calc-row"><td>IS sobre valor financiado (€)</td><td data-out="isEurObra" data-s="0">0,00&nbsp;€</td><td data-out="isEurObra" data-s="1">0,00&nbsp;€</td></tr><tr class=""><td>Registo de hipoteca</td><td><input type="number" inputmode="decimal" step="100" min="0" value="250" data-in="hipObra" data-s="0" aria-label="Registo de hipoteca cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="250" data-in="hipObra" data-s="1" aria-label="Registo de hipoteca cenário 2"></td></tr><tr class=""><td>Tranches (quantidade)</td><td><input type="number" inputmode="decimal" step="1" min="0" value="2" data-in="tranchesQ" data-s="0" aria-label="Tranches (quantidade) cenário 1"></td><td><input type="number" inputmode="decimal" step="1" min="0" value="2" data-in="tranchesQ" data-s="1" aria-label="Tranches (quantidade) cenário 2"></td></tr><tr class=""><td>Custo por tranche</td><td><input type="number" inputmode="decimal" step="100" min="0" value="150" data-in="trancheCusto" data-s="0" aria-label="Custo por tranche cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="150" data-in="trancheCusto" data-s="1" aria-label="Custo por tranche cenário 2"></td></tr><tr class="cr-calc-row"><td>Tranches (total)</td><td data-out="tranchesTot" data-s="0">300,00&nbsp;€</td><td data-out="tranchesTot" data-s="1">300,00&nbsp;€</td></tr><tr class="cr-calc-row"><td>Prestação mensal</td><td data-out="prestObra" data-s="0">0,00&nbsp;€</td><td data-out="prestObra" data-s="1">0,00&nbsp;€</td></tr><tr class="cr-total"><td>Total custos de financiamento</td><td data-out="totFinObra" data-s="0">0,00&nbsp;€</td><td data-out="totFinObra" data-s="1">0,00&nbsp;€</td></tr></tbody></table></details><details><summary><span class="cr-t">Custos de retenção</span><span class="cr-tot" data-tot="totRetencao">840,00&nbsp;€  ·  840,00&nbsp;€</span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody><tr class=""><td>Meses de retenção do imóvel</td><td><input type="number" inputmode="decimal" step="1" min="0" value="6" data-in="meses" data-s="0" aria-label="Meses de retenção do imóvel cenário 1"></td><td><input type="number" inputmode="decimal" step="1" min="0" value="6" data-in="meses" data-s="1" aria-label="Meses de retenção do imóvel cenário 2"></td></tr><tr class=""><td>Seguros (mês)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="30" data-in="seguros" data-s="0" aria-label="Seguros (mês) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="30" data-in="seguros" data-s="1" aria-label="Seguros (mês) cenário 2"></td></tr><tr class=""><td>Condomínio (mês)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="30" data-in="condominio" data-s="0" aria-label="Condomínio (mês) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="30" data-in="condominio" data-s="1" aria-label="Condomínio (mês) cenário 2"></td></tr><tr class=""><td>Eletricidade (mês)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="40" data-in="eletricidade" data-s="0" aria-label="Eletricidade (mês) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="40" data-in="eletricidade" data-s="1" aria-label="Eletricidade (mês) cenário 2"></td></tr><tr class=""><td>Água (mês)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="40" data-in="agua" data-s="0" aria-label="Água (mês) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="40" data-in="agua" data-s="1" aria-label="Água (mês) cenário 2"></td></tr><tr class="cr-calc-row"><td>Juros do imóvel (mês)</td><td data-out="jurosImovel" data-s="0">0,00&nbsp;€</td><td data-out="jurosImovel" data-s="1">0,00&nbsp;€</td></tr><tr class="cr-calc-row"><td>Juros da obra (mês)</td><td data-out="jurosObra" data-s="0">0,00&nbsp;€</td><td data-out="jurosObra" data-s="1">0,00&nbsp;€</td></tr><tr class="cr-total"><td>Total retenção</td><td data-out="totRetencao" data-s="0">840,00&nbsp;€</td><td data-out="totRetencao" data-s="1">840,00&nbsp;€</td></tr></tbody></table></details><details><summary><span class="cr-t">Custos de venda</span><span class="cr-tot" data-tot="totVenda">7&nbsp;787,50&nbsp;€  ·  10&nbsp;432,00&nbsp;€</span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody><tr class=""><td>Comissão imobiliária (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="2.5" data-in="comissaoPct" data-s="0" aria-label="Comissão imobiliária cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="3" data-in="comissaoPct" data-s="1" aria-label="Comissão imobiliária cenário 2"></td></tr><tr class="cr-calc-row"><td>Comissão + IVA</td><td data-out="comissaoEur" data-s="0">7&nbsp;687,50&nbsp;€</td><td data-out="comissaoEur" data-s="1">10&nbsp;332,00&nbsp;€</td></tr><tr class=""><td>CPCV venda (elaboração da minuta)</td><td><input type="number" inputmode="decimal" step="100" min="0" value="100" data-in="cpcvVenda" data-s="0" aria-label="CPCV venda (elaboração da minuta) cenário 1"></td><td><input type="number" inputmode="decimal" step="100" min="0" value="100" data-in="cpcvVenda" data-s="1" aria-label="CPCV venda (elaboração da minuta) cenário 2"></td></tr><tr class=""><td>Penalização amortização antecipada (imóvel) (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.5" data-in="penalImovelPct" data-s="0" aria-label="Penalização amortização antecipada (imóvel) cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.5" data-in="penalImovelPct" data-s="1" aria-label="Penalização amortização antecipada (imóvel) cenário 2"></td></tr><tr class="cr-calc-row"><td>Penalização (imóvel) €</td><td data-out="penalImovelEur" data-s="0">0,00&nbsp;€</td><td data-out="penalImovelEur" data-s="1">0,00&nbsp;€</td></tr><tr class=""><td>Penalização amortização antecipada (obra) (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.5" data-in="penalObraPct" data-s="0" aria-label="Penalização amortização antecipada (obra) cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="0.5" data-in="penalObraPct" data-s="1" aria-label="Penalização amortização antecipada (obra) cenário 2"></td></tr><tr class="cr-calc-row"><td>Penalização (obra) €</td><td data-out="penalObraEur" data-s="0">0,00&nbsp;€</td><td data-out="penalObraEur" data-s="1">0,00&nbsp;€</td></tr><tr class="cr-total"><td>Total custos de venda</td><td data-out="totVenda" data-s="0">7&nbsp;787,50&nbsp;€</td><td data-out="totVenda" data-s="1">10&nbsp;432,00&nbsp;€</td></tr></tbody></table></details><details><summary><span class="cr-t">Impostos sobre o lucro</span><span class="cr-tot" data-tot="totImpostos">37&nbsp;686,03&nbsp;€  ·  7&nbsp;866,57&nbsp;€</span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody><tr class="cr-calc-row"><td>Lucro estimado (bruto)</td><td data-out="lucroBruto" data-s="0">198&nbsp;347,50&nbsp;€</td><td data-out="lucroBruto" data-s="1">41&nbsp;403,00&nbsp;€</td></tr><tr class=""><td>Classificação fiscal</td><td><select data-in="classif" data-s="0" aria-label="Classificação fiscal cenário 1"><option selected="">Empresa</option><option>Particular</option></select></td><td><select data-in="classif" data-s="1" aria-label="Classificação fiscal cenário 2"><option selected="">Empresa</option><option>Particular</option></select></td></tr><tr class=""><td>Taxa IRC (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="19" data-in="irc" data-s="0" aria-label="Taxa IRC cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="19" data-in="irc" data-s="1" aria-label="Taxa IRC cenário 2"></td></tr><tr class=""><td>Taxa IRS (%)</td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="48" data-in="irs" data-s="0" aria-label="Taxa IRS cenário 1"></td><td><input type="number" inputmode="decimal" step="0.1" min="0" value="48" data-in="irs" data-s="1" aria-label="Taxa IRS cenário 2"></td></tr><tr class="cr-total"><td>Total impostos</td><td data-out="totImpostos" data-s="0">37&nbsp;686,03&nbsp;€</td><td data-out="totImpostos" data-s="1">7&nbsp;866,57&nbsp;€</td></tr></tbody></table></details></div>
+
+  <p class="cr-note">Simulação indicativa. O IMT segue as tabelas de 2026 (Continente); o IS é 0,8% sobre o maior valor entre o preço de compra e o VPT. A obra usa IVA a 6% em zona ARU e 23% fora dela. Os impostos sobre o lucro são calculados de forma simplificada (taxa única sobre o lucro bruto). Os juros mensais assumem juros sobre o capital em dívida. Não dispensa a consulta de um contabilista ou consultor.</p>
+</div>
+
+<script>
+(function(){
+  // ---------- Tabelas de IMT 2026 ----------
+  var IMT_HPP=[[106346,0,0],[145470,.02,2126.92],[198347,.05,6491.02],[330539,.07,10457.96],[666982,.08,13763.35],[1150853,.06,null],[Infinity,.075,null]];
+  var IMT_HS =[[106346,.01,0],[145470,.02,1063.46],[198347,.05,5427.56],[330539,.07,9394.50],[633931,.08,12699.89],[1150853,.06,null],[Infinity,.075,null]];
+  function imt(base,tab){
+    for(var i=0;i<tab.length;i++){ if(base<=tab[i][0]){ var t=tab[i]; return t[2]===null? base*t[1] : Math.max(0,base*t[1]-t[2]); } }
+    return 0;
+  }
+  function pmt(P,tanPct,anos){
+    if(P<=0) return 0; var r=tanPct/100/12, n=anos*12;
+    if(n<=0) return 0; if(r===0) return P/n;
+    return P*r/(1-Math.pow(1+r,-n));
+  }
+
+  // ---------- Parâmetros (valores por defeito da folha) ----------
+  // type: eur | pct | num | sel ; calc: função calculada
+  var SECTIONS=[
+    {id:'imovel',title:'Imóvel e aquisição',totalKey:'totAquisicao',rows:[
+      {k:'venda',l:'Valor estimado de venda',t:'eur',v:[250000,280000]},
+      {k:'vpt',l:'Valor patrimonial tributário (VPT)',t:'eur',v:[50000,50000]},
+      {k:'compra',l:'Valor de compra',t:'eur',v:[10000,190000]},
+      {k:'finalidade',l:'Finalidade da habitação',t:'sel',o:['Isento','Hab. própria permanente','Hab. secundária'],v:['Isento','Isento']},
+      {k:'imt',l:'Imposto IMT',calc:1},
+      {k:'is',l:'Imposto do Selo (0,8%)',calc:1},
+      {k:'escritura',l:'Escritura / DPA',t:'eur',v:[500,500]},
+      {k:'registos',l:'Registos',t:'eur',v:[225,225]},
+      {k:'cpcvCompra',l:'CPCV compra (elaboração da minuta)',t:'eur',v:[100,100]},
+      {k:'totAquisicao',l:'Total aquisição',calc:1,total:1}
+    ]},
+    {id:'finImovel',title:'Financiamento do imóvel',totalKey:'totFinImovel',rows:[
+      {k:'pctImovel',l:'Percentagem financiada',t:'pct',v:[0,0]},
+      {k:'valFinImovel',l:'Valor de financiamento',calc:1},
+      {k:'prazoImovel',l:'Prazo (anos)',t:'num',v:[40,40]},
+      {k:'tanImovel',l:'Taxa de juro (TAN)',t:'pct',v:[4,4]},
+      {k:'dossierImovel',l:'Comissão de dossier',t:'eur',v:[300,300]},
+      {k:'avaliacaoImovel',l:'Comissão de avaliação',t:'eur',v:[250,250]},
+      {k:'formalImovel',l:'Comissão de formalização',t:'eur',v:[700,700]},
+      {k:'isPctImovel',l:'IS sobre valor financiado',t:'pct',v:[0.6,0.6]},
+      {k:'isEurImovel',l:'IS sobre valor financiado (€)',calc:1},
+      {k:'hipImovel',l:'Registo de hipoteca',t:'eur',v:[250,250]},
+      {k:'prestImovel',l:'Prestação mensal',calc:1},
+      {k:'totFinImovel',l:'Total custos de financiamento',calc:1,total:1}
+    ]},
+    {id:'obra',title:'Obras',totalKey:'totObra',rows:[
+      {k:'usarM2',l:'Calcular orçamento pelo método m²',t:'sel',o:['Não','Sim'],v:['Não','Não']},
+      {k:'orcamento',l:'Orçamento (sem IVA)',t:'eur',v:[30000,33000]},
+      {k:'area',l:'Área bruta (m²)',t:'num',v:[100,100]},
+      {k:'custoM2',l:'Custo da obra por m²',t:'eur',v:[600,600]},
+      {k:'obraM2',l:'Custo de obra pelo método m²',calc:1},
+      {k:'aru',l:'Imóvel em zona ARU (IVA 6%)',t:'sel',o:['Sim','Não'],v:['Sim','Sim']},
+      {k:'obraIVA',l:'Orçamento com IVA',calc:1},
+      {k:'totObra',l:'Total obras',calc:1,total:1}
+    ]},
+    {id:'finObra',title:'Financiamento da obra',totalKey:'totFinObra',rows:[
+      {k:'pctObra',l:'Percentagem financiada',t:'pct',v:[0,0]},
+      {k:'valFinObra',l:'Valor de financiamento',calc:1},
+      {k:'prazoObra',l:'Prazo (anos)',t:'num',v:[40,40]},
+      {k:'tanObra',l:'Taxa de juro (TAN)',t:'pct',v:[4,4]},
+      {k:'dossierObra',l:'Comissão de dossier',t:'eur',v:[300,300]},
+      {k:'formalObra',l:'Comissão de formalização',t:'eur',v:[700,700]},
+      {k:'isPctObra',l:'IS sobre valor financiado',t:'pct',v:[0.6,0.6]},
+      {k:'isEurObra',l:'IS sobre valor financiado (€)',calc:1},
+      {k:'hipObra',l:'Registo de hipoteca',t:'eur',v:[250,250]},
+      {k:'tranchesQ',l:'Tranches (quantidade)',t:'num',v:[2,2]},
+      {k:'trancheCusto',l:'Custo por tranche',t:'eur',v:[150,150]},
+      {k:'tranchesTot',l:'Tranches (total)',calc:1},
+      {k:'prestObra',l:'Prestação mensal',calc:1},
+      {k:'totFinObra',l:'Total custos de financiamento',calc:1,total:1}
+    ]},
+    {id:'retencao',title:'Custos de retenção',totalKey:'totRetencao',rows:[
+      {k:'meses',l:'Meses de retenção do imóvel',t:'num',v:[6,6]},
+      {k:'seguros',l:'Seguros (mês)',t:'eur',v:[30,30]},
+      {k:'condominio',l:'Condomínio (mês)',t:'eur',v:[30,30]},
+      {k:'eletricidade',l:'Eletricidade (mês)',t:'eur',v:[40,40]},
+      {k:'agua',l:'Água (mês)',t:'eur',v:[40,40]},
+      {k:'jurosImovel',l:'Juros do imóvel (mês)',calc:1},
+      {k:'jurosObra',l:'Juros da obra (mês)',calc:1},
+      {k:'totRetencao',l:'Total retenção',calc:1,total:1}
+    ]},
+    {id:'venda',title:'Custos de venda',totalKey:'totVenda',rows:[
+      {k:'comissaoPct',l:'Comissão imobiliária',t:'pct',v:[2.5,3]},
+      {k:'comissaoEur',l:'Comissão + IVA',calc:1},
+      {k:'cpcvVenda',l:'CPCV venda (elaboração da minuta)',t:'eur',v:[100,100]},
+      {k:'penalImovelPct',l:'Penalização amortização antecipada (imóvel)',t:'pct',v:[0.5,0.5]},
+      {k:'penalImovelEur',l:'Penalização (imóvel) €',calc:1},
+      {k:'penalObraPct',l:'Penalização amortização antecipada (obra)',t:'pct',v:[0.5,0.5]},
+      {k:'penalObraEur',l:'Penalização (obra) €',calc:1},
+      {k:'totVenda',l:'Total custos de venda',calc:1,total:1}
+    ]},
+    {id:'impostos',title:'Impostos sobre o lucro',totalKey:'totImpostos',rows:[
+      {k:'lucroBruto',l:'Lucro estimado (bruto)',calc:1},
+      {k:'classif',l:'Classificação fiscal',t:'sel',o:['Empresa','Particular'],v:['Empresa','Empresa']},
+      {k:'irc',l:'Taxa IRC',t:'pct',v:[19,19]},
+      {k:'irs',l:'Taxa IRS',t:'pct',v:[48,48]},
+      {k:'totImpostos',l:'Total impostos',calc:1,total:1}
+    ]}
+  ];
+
+  var state=[{},{}], FIELDS={};
+  SECTIONS.forEach(function(s){s.rows.forEach(function(r){ if(!r.calc){FIELDS[r.k]=r;state[0][r.k]=r.v[0];state[1][r.k]=r.v[1];} });});
+
+  // ---------- Simulação no link (#a.compra=...&b.compra=...) ----------
+  function readHash(){
+    try{
+      var q=new URLSearchParams((location.hash||'').replace(/^#/,''));
+      q.forEach(function(val,key){
+        var m=/^([ab])\.(\w+)$/.exec(key); if(!m||!FIELDS[m[2]]) return;
+        var j=m[1]==='a'?0:1, f=FIELDS[m[2]];
+        if(f.t==='sel'){ if(f.o.indexOf(val)>=0) state[j][m[2]]=val; }
+        else { var n=parseFloat(val); if(isFinite(n)) state[j][m[2]]=n; }
+      });
+    }catch(e){}
+  }
+  function buildHash(){
+    var q=[];
+    for(var j=0;j<2;j++) Object.keys(FIELDS).forEach(function(k){
+      if(state[j][k]!==FIELDS[k].v[j]) q.push((j?'b.':'a.')+k+'='+encodeURIComponent(state[j][k]));
+    });
+    return q.join('&');
+  }
+  readHash();
+
+  // ---------- Cálculo ----------
+  function compute(p){
+    var c={};
+    var base=Math.max(p.compra,p.vpt);
+    c.imt = p.finalidade==='Isento'?0 : imt(base, p.finalidade==='Hab. própria permanente'?IMT_HPP:IMT_HS);
+    c.is = base*0.008;
+    c.totAquisicao = p.compra+c.imt+c.is+p.escritura+p.registos+p.cpcvCompra;
+
+    c.valFinImovel = p.compra*p.pctImovel/100;
+    var fI = c.valFinImovel>0;
+    c.isEurImovel = c.valFinImovel*p.isPctImovel/100;
+    c.prestImovel = pmt(c.valFinImovel,p.tanImovel,p.prazoImovel);
+    c.totFinImovel = fI ? p.dossierImovel+p.avaliacaoImovel+p.formalImovel+c.isEurImovel+p.hipImovel : 0;
+
+    c.obraM2 = p.area*p.custoM2;
+    var orc = p.usarM2==='Sim'? c.obraM2 : p.orcamento;
+    c.obraIVA = orc*(p.aru==='Sim'?1.06:1.23);
+    c.totObra = c.obraIVA;
+
+    c.valFinObra = c.obraIVA*p.pctObra/100;
+    var fO = c.valFinObra>0;
+    c.isEurObra = c.valFinObra*p.isPctObra/100;
+    c.tranchesTot = p.tranchesQ*p.trancheCusto;
+    c.prestObra = pmt(c.valFinObra,p.tanObra,p.prazoObra);
+    c.totFinObra = fO ? p.dossierObra+p.formalObra+c.isEurObra+p.hipObra+c.tranchesTot : 0;
+
+    c.jurosImovel = c.valFinImovel*p.tanImovel/100/12;
+    c.jurosObra = c.valFinObra*p.tanObra/100/12;
+    c.totRetencao = p.meses*(p.seguros+p.condominio+p.eletricidade+p.agua+c.jurosImovel+c.jurosObra);
+
+    c.comissaoEur = p.venda*p.comissaoPct/100*1.23;
+    c.penalImovelEur = c.valFinImovel*p.penalImovelPct/100;
+    c.penalObraEur = c.valFinObra*p.penalObraPct/100;
+    c.totVenda = c.comissaoEur+p.cpcvVenda+c.penalImovelEur+c.penalObraEur;
+
+    c.custos = (c.totAquisicao-p.compra)+c.totFinImovel+c.totObra+c.totFinObra+c.totRetencao+c.totVenda;
+    c.lucroBruto = p.venda-p.compra-c.custos;
+    var taxa = (p.classif==='Empresa'?p.irc:p.irs)/100;
+    c.totImpostos = Math.max(0,c.lucroBruto)*taxa;
+    c.lucroLiquido = c.lucroBruto-c.totImpostos;
+
+    c.capitais = c.totAquisicao-c.valFinImovel+c.totFinImovel+c.obraIVA-c.valFinObra+c.totFinObra+c.totRetencao;
+    var investido = p.compra+c.custos;
+    c.retTotal = investido>0? c.lucroBruto/investido : 0;
+    c.retLiq = investido>0? c.lucroLiquido/investido : 0;
+    c.coc = c.capitais>0? c.lucroBruto/c.capitais : 0;
+    c.anual = p.meses>0? c.retTotal*12/p.meses : 0;
+    return c;
+  }
+
+  // ---------- Formatação ----------
+  var fEur=new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
+  var fPct=new Intl.NumberFormat('pt-PT',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
+  function eur(x){return fEur.format(x);} function pct(x){return fPct.format(x);}
+
+  // ---------- Render ----------
+  var secEl=document.getElementById('crSections');
+  var html='';
+  SECTIONS.forEach(function(s,i){
+    html+='<details'+(i<1?' open':'')+'><summary><span class="cr-t">'+s.title+'</span><span class="cr-tot" data-tot="'+s.totalKey+'"></span></summary><table><thead><tr><th>Parâmetro</th><th>Cenário 1</th><th>Cenário 2</th></tr></thead><tbody>';
+    s.rows.forEach(function(r){
+      var cls=r.total?'cr-total':(r.calc?'cr-calc-row':'');
+      html+='<tr class="'+cls+'"><td>'+r.l+(r.t==='pct'?' (%)':'')+'</td>';
+      for(var j=0;j<2;j++){
+        if(r.calc){ html+='<td data-out="'+r.k+'" data-s="'+j+'"></td>'; }
+        else if(r.t==='sel'){
+          html+='<td><select data-in="'+r.k+'" data-s="'+j+'" aria-label="'+r.l+' cenário '+(j+1)+'">'+r.o.map(function(o){return '<option'+(o===state[j][r.k]?' selected':'')+'>'+o+'</option>';}).join('')+'</select></td>';
+        } else {
+          var step=r.t==='pct'?'0.1':(r.t==='num'?'1':'100');
+          html+='<td><input type="number" inputmode="decimal" step="'+step+'" min="0" value="'+state[j][r.k]+'" data-in="'+r.k+'" data-s="'+j+'" aria-label="'+r.l+' cenário '+(j+1)+'"></td>';
+        }
+      }
+      html+='</tr>';
+    });
+    html+='</tbody></table></details>';
+  });
+  secEl.innerHTML=html;
+
+  var KPIS=[
+    ['capitais','Capitais próprios necessários','eur'],
+    ['compra','Valor de aquisição','eurP'],
+    ['custos','Todos os custos associados','eur'],
+    ['lucroBruto','Lucro estimado (bruto)','eur'],
+    ['lucroLiquido','Lucro estimado (após impostos)','eur',1],
+    ['retTotal','Retorno total (antes de impostos)','pct'],
+    ['retLiq','Retorno total (após impostos)','pct',1],
+    ['coc','Retorno cash-on-cash','pct'],
+    ['anual','Retorno anualizado (simples)','pct']
+  ];
+
+  function update(){
+    var res=[compute(state[0]),compute(state[1])];
+    document.querySelectorAll('#crCalc [data-out]').forEach(function(td){
+      var v=res[+td.dataset.s][td.dataset.out];
+      td.textContent=eur(v); td.classList.toggle('neg',v<0);
+    });
+    document.querySelectorAll('#crCalc [data-tot]').forEach(function(el){
+      var k=el.dataset.tot; el.textContent=eur(res[0][k])+'  ·  '+eur(res[1][k]);
+    });
+    var sh='';
+    for(var j=0;j<2;j++){
+      sh+='<div class="cr-scen" data-s="'+j+'"><h3>Cenário '+(j+1)+'</h3><div class="cr-kpis">';
+      KPIS.forEach(function(k){
+        var v = k[2]==='eurP'? state[j][k[0]] : res[j][k[0]];
+        var txt = k[2]==='pct'? pct(v) : eur(v);
+        sh+='<div class="cr-kpi'+(k[3]?' hl':'')+'"><span>'+k[1]+'</span><strong class="'+(v<0?'neg':'')+'">'+txt+'</strong></div>';
+      });
+      sh+='</div></div>';
+    }
+    document.getElementById('crSummary').innerHTML=sh;
+    lastRes=res; refreshShare();
+  }
+
+  // ---------- Partilha WhatsApp ----------
+  var lastRes=null, root=document.getElementById('crCalc');
+  function shareUrl(){
+    if(!/^https?:$/.test(location.protocol)) return '';
+    var h=buildHash();
+    return location.href.split('#')[0]+(h?'#'+h:'');
+  }
+  function shareText(){
+    var t='*Simulação Compra & Revenda*\n';
+    for(var j=0;j<2;j++){
+      var r=lastRes[j], p=state[j];
+      t+='\n*Cenário '+(j+1)+'*\n'+
+        '• Compra: '+eur(p.compra)+'\n'+
+        '• Venda estimada: '+eur(p.venda)+'\n'+
+        '• Capitais próprios: '+eur(r.capitais)+'\n'+
+        '• Lucro bruto: '+eur(r.lucroBruto)+'\n'+
+        '• Lucro após impostos: '+eur(r.lucroLiquido)+'\n'+
+        '• Retorno após impostos: '+pct(r.retLiq)+' ('+p.meses+' meses)\n';
+    }
+    var u=shareUrl(); if(u) t+='\nVer e alterar a simulação: '+u;
+    return t;
+  }
+  function refreshShare(){
+    var u=shareUrl();
+    if(u){ try{ history.replaceState(null,'',u); }catch(e){} }
+    document.getElementById('crWa').href='https://wa.me/?text='+encodeURIComponent(shareText());
+    document.getElementById('crCopy').style.display=u?'':'none';
+  }
+  function toast(m){ var el=document.getElementById('crToast'); el.textContent=m; setTimeout(function(){el.textContent='';},2500); }
+  document.getElementById('crCopy').addEventListener('click',function(){
+    var u=shareUrl();
+    function fallback(){ window.prompt('Copie o link:',u); }
+    try{ navigator.clipboard.writeText(u).then(function(){toast('Link copiado');},fallback); }catch(e){ fallback(); }
+  });
+  root.querySelectorAll('[data-tab]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var j=b.dataset.tab;
+      root.classList.remove('cr-only-0','cr-only-1'); root.classList.add('cr-only-'+j);
+      root.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    });
+  });
+
+  secEl.addEventListener('input',function(e){
+    var el=e.target; if(!el.dataset||!el.dataset.in) return;
+    var s=+el.dataset.s, k=el.dataset.in;
+    state[s][k]= el.tagName==='SELECT'? el.value : (parseFloat(el.value)||0);
+    update();
+  });
+  update();
+})();
+</script>
+
+
+</body></html>
