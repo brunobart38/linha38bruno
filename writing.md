@@ -13,6 +13,20 @@ Use this for any text for clients: listings, posts, captions, emails, messages.
 - No hashtags or emoji on images. In Instagram captions, 2 to 5 emoji at most.
 - Portuguese is European Portuguese (pt-PT), written naturally, not translated word for word.
 
+## Hooks: talk about the dream
+
+Bruno's idea: "Nobody wants land. They want the dream." A direction, not a strict rule.
+
+- Where it fits, open a video, reel or post with a hook: one short line about the person and the life they hope for, then the facts of the home.
+- Talk more about the buyer's dream: the kids walking to school, coffee on the terrace, the house you finally build. Then prove it with facts.
+- In Portuguese, "sonho" as a noun in a hook is fine. "De sonho" and "dream" (English) stay on the list below: show the dream, don't label the house with it.
+
+Examples to riff on (change them freely):
+- Para muitos, apenas um terreno. Para alguns, um sonho. / For most, a plot of land. For someone, the first line of their own house.
+- Há quem veja uma casa velha. Há quem veja a casa onde os filhos vão crescer. / Some see an old house. Some see the house their kids will grow up in.
+- Uma casa para si. Outra para quem vem ao domingo. / One house for you. One for whoever comes for Sunday lunch.
+- Imagine acordar e ir a pé até à praia. / Picture walking to the beach before breakfast.
+
 ## Never use these words
 
 English: luxury, exclusive, unique, dream, stunning, nestled, prestige, exceptional, breathtaking, boasts, hidden gem, must-see, won't last long, look no further, world-class, paradise, gateway to, seamless, priced to sell, high-quality finishes, prime location, once in a lifetime.
